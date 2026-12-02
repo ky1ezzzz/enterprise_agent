@@ -1,0 +1,54 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: agent-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: agent-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  mysql-business:
+    image: mysql:8.0
+    container_name: agent-mysql-business
+    environment:
+      MYSQL_ROOT_PASSWORD: root_biz_pass
+      MYSQL_DATABASE: biz_analytics
+      MYSQL_USER: agent_ro
+      MYSQL_PASSWORD: readonly_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_biz_data:/var/lib/mysql
+    restart: unless-stopped
+
+  mysql-platform:
+    image: mysql:8.0
+    container_name: agent-mysql-platform
+    environment:
+      MYSQL_ROOT_PASSWORD: root_plat_pass
+      MYSQL_DATABASE: agent_platform
+      MYSQL_USER: agent_plat
+      MYSQL_PASSWORD: plat_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_plat_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:
+  redis_data:
+  mysql_biz_data:
+  mysql_plat_data:
