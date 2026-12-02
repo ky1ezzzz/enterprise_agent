@@ -213,7 +213,7 @@ python -m unittest discover -s tests -v
 - **RAG 全链路**：Markdown 表格防切断、SHA256 增量跳过、ACL 原地刷新、Pre-filter 越权拦截、条件指代改写。
 - **StateGraph 与 API**：`rag_then_sql` 复合协同、SQL 执行报错自愈重试、`FastAPI` `/healthz` 与 `/api/v1/chat/stream` SSE 输出及状态读取。
 
-**推荐后续生产演进项**：
+**推荐后续生产演进项**（完整上线改造清单与验收 Checklist 见 [docs/DEPLOYMENT_ROADMAP.md](docs/DEPLOYMENT_ROADMAP.md)）：
 1. 在 [app/infra/checkpointer.py](app/infra/checkpointer.py) 中接入 `langgraph-checkpoint-mysql`（`AsyncMySQLSaver`），替换开发占位包装以实现跨实例 Checkpoint 持久化。
 2. 接入 `Langfuse` / OpenTelemetry 记录各节点耗时与 Token 开销，并沉淀 Badcase 构建离线回归评测集（SQL 执行准确率 + RAG Recall@K）。
 3. 针对 PDF/Word 复杂版面解析，在 [app/rag/ingestion.py](app/rag/ingestion.py) 的 `DocumentParser` 中接入 `PyMuPDF` / `MinerU` 与独立异步文档处理 Worker。
